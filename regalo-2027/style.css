@@ -1,0 +1,77 @@
+:root { --noche: #000000; --azul: #0b2266; --rosa: #ff8fb1; --rubor: #ffe4ec; --oro: #ffd36b; }
+body { min-height: 100dvh; background: radial-gradient(circle at 50% 110%, #12348a, transparent 65%), radial-gradient(circle at 90% 0, var(--azul), transparent 55%), var(--noche); background-attachment: fixed; color: var(--rubor); font-family: Fraunces, Georgia, serif; text-align: center; overflow-x: hidden; }
+#cielo, #petalos { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+main { position: relative; z-index: 2; min-height: 100dvh; display: grid; place-items: center; padding: calc(90px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom)); }
+.escena { display: none; width: min(100%, 440px); }
+.escena.activa { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.oculto { display: none !important; }
+p[data-msg] { white-space: pre-line; line-height: 1.7; }
+.card.caja { width: 100%; color: #3a1640; background: #fff5f8; border: 2px solid var(--rosa); border-radius: 24px; animation: entrar .8s; }
+@keyframes entrar { from { opacity: 0; transform: translateY(20px); } }
+.btn-rosa { --bs-btn-bg: var(--rosa); --bs-btn-color: #3a0d2a; --bs-btn-hover-bg: #ffa9c4; --bs-btn-hover-color: #3a0d2a; --bs-btn-active-bg: #ff76a0; --bs-btn-active-color: #3a0d2a; --bs-btn-border-color: transparent; font-weight: 700; }
+
+/* Flores y pétalos */
+.ramo { position: fixed; width: 140px; height: 140px; z-index: 1; pointer-events: none; }
+.ramo svg { position: absolute; color: var(--rosa); animation: mecer 5s ease-in-out infinite alternate; }
+.ramo svg:nth-child(1) { width: 100px; height: 100px; top: -28px; left: -28px; }
+.ramo svg:nth-child(2) { width: 58px; height: 58px; top: 58px; left: -10px; color: #ffc4d6; }
+.ramo svg:nth-child(3) { width: 46px; height: 46px; top: -6px; left: 66px; color: #d9a7ff; }
+.arriba { top: 0; left: 0; }
+.abajo { right: 0; bottom: 0; transform: rotate(180deg); }
+@keyframes mecer { to { rotate: 25deg; } }
+#petalos { z-index: 1; }
+#petalos span { position: absolute; top: -30px; aspect-ratio: 4 / 5; background: linear-gradient(135deg, var(--rubor), var(--rosa)); border-radius: 100% 0; opacity: .85; animation: caer linear infinite; }
+@keyframes caer { to { transform: translate(70px, 110vh) rotate(540deg); } }
+
+/* Sobre */
+.sobre { position: relative; width: min(300px, 80vw); height: 190px; margin-top: 60px; perspective: 800px; animation: flotar 3s ease-in-out infinite; }
+.sobre > div { position: absolute; }
+.fondo { inset: 0; background: #e58aa8; border-radius: 10px; }
+.hoja { left: 16px; right: 16px; top: 12px; height: 165px; background: #fff5f8; border-radius: 4px; z-index: 2; transition: transform .9s .7s; }
+.frente { inset: 0; background: #f7b3c9; border-radius: 10px; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); z-index: 3; }
+.solapa { inset: 0 0 auto; height: 62%; background: #ffc8d9; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s, z-index 0s .35s; z-index: 4; }
+.sello { left: calc(50% - 29px); top: 88px; width: 58px; height: 58px; border-radius: 50%; background: #c8376d; color: var(--rubor); display: grid; place-items: center; z-index: 5; transition: .3s; }
+.abierto .solapa { transform: rotateX(180deg); z-index: 1; }
+.abierto .hoja { transform: translateY(-100px); }
+.abierto .sello { opacity: 0; transform: scale(1.6); }
+@keyframes flotar { 50% { translate: 0 -10px; } }
+
+/* Deseo, aviso y fuegos */
+.estrella-azul { border: 0; background: none; font-size: 10rem; line-height: 1; color: #4da3ff; text-shadow: 0 0 20px #4da3ff, 0 0 60px #1e6bff; animation: brillar 1.4s ease-in-out infinite alternate; }
+@keyframes brillar { to { transform: scale(1.15); text-shadow: 0 0 40px #8cc8ff, 0 0 90px #1e6bff; } }
+dialog { margin: auto; width: min(90vw, 360px); padding: 28px; border: 2px solid #4da3ff; border-radius: 24px; background: #fff5f8; color: #16224d; text-align: center; }
+dialog[open] { animation: entrar .5s; }
+dialog::backdrop { background: #000b; }
+#fuegos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+#gif { max-height: 45dvh; }
+
+/* Música */
+#reproductor { position: fixed; z-index: 3; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 440px; margin: auto; transition: transform .5s; }
+#reproductor:not(.visible) { transform: translateY(200%); }
+#pausa { position: fixed; z-index: 3; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
+
+/* Animación carta cerrando */
+.sobre-cerrado {
+  width: 140px;
+  height: 90px;
+  background: #e58aa8;
+  border-radius: 8px;
+  margin: 0 auto 12px;
+  position: relative;
+  overflow: hidden;
+}
+.sobre-cerrado::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f7b3c9;
+  clip-path: polygon(0 0, 100% 0, 50% 100%, 0 100%);
+  transform-origin: top;
+  animation: solapaCerrar 0.8s ease-in-out 0.3s forwards;
+}
+@keyframes solapaCerrar {
+  from { transform: rotateX(0); }
+  to { transform: rotateX(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

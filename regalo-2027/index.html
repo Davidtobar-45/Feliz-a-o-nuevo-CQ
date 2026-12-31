@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi último regalo del año</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="cielo"></canvas>
+  <div id="petalos" aria-hidden="true"></div>
+  <main>
+    <!-- 1. LA CARTA -->
+    <section id="carta" class="escena activa">
+      <h1>Una carta para una personita muy especial</h1>
+      <p class="mb-0">Para <span data-msg="nombre"></span></p>
+      <div class="sobre" id="sobre">
+        <div class="fondo"></div><div class="hoja"></div><div class="frente"></div><div class="solapa"></div>
+        <div class="sello"><svg width="38" height="38"><use href="#flor"/></svg></div>
+      </div>
+      <button id="abrir" class="btn btn-rosa btn-lg rounded-pill">Abrir mi último regalo del año</button>
+      <article id="papel" class="card caja p-4 gap-3 align-items-center oculto">
+        <p data-msg="carta"></p>
+        <p data-msg="firma" class="fw-bold"></p>
+        <button class="btn btn-rosa rounded-pill px-4" data-ir="deseo">Continuar</button>
+      </article>
+    </section>
+
+    <!-- 2. EL DESEO -->
+    <section id="deseo" class="escena">
+      <button id="estrella" class="estrella-azul" aria-label="Pedir tu deseo">★</button>
+      <p id="guia" class="fs-4">Presiona para pedir tu deseo</p>
+      <div id="formulario" class="w-100 oculto">
+        <textarea id="texto" class="form-control form-control-lg mb-3" rows="4" maxlength="200" aria-label="Tu deseo" placeholder="Mi deseo es..."></textarea>
+        <button id="enviar" class="btn btn-rosa btn-lg rounded-pill">Enviar mi deseo</button>
+      </div>
+      <div id="confirmacion" class="oculto text-center">
+        <div class="sobre-cerrado" aria-hidden="true"></div>
+        <p class="mt-3 fw-bold fs-5">Tu deseo de año nuevo se guardó, tranqui esta bajo secreto</p>
+        <button id="irSecreto" class="btn btn-rosa btn-lg rounded-pill mt-3">Ver mensaje secreto de David</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="aviso">
+    <p class="fs-4" data-msg="aviso"></p>
+    <a class="btn btn-rosa btn-lg rounded-pill" href="secreto.html">Sí, quiero verlo</a>
+  </dialog>
+  <script src="mensajes.js"></script>
+  <script src="comun.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
