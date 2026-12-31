@@ -25,7 +25,7 @@ Cuídate mucho, bonita. Y no olvides regalarte tantas sonrisas como las que segu
   ],
   secreto: `Dicen que cuando comienza un nuevo año, todos tenemos derecho a pedir un deseo. Yo no sé si el universo escuche estas pequeñas peticiones, pero, por si acaso, quisiera dedicarte unas cuantas.
 
-Deseo que la vida te abrace bonito, que nunca te falten motivos para reír y que cada sueño que guardas en ese corazoncito de melocotonencuentre su momento para florecer.
+Deseo que la vida te abrace bonito, que nunca te falten motivos para reír y que cada sueño que guardas en ese corazoncito de melocoton encuentre su momento para florecer.
 
 Que encuentres magia en los días sencillos, que las tristezas duren poquito y que siempre tengas cerquita personas que sepan cuidar esa alegría tan bonita que llevas contigo.
 
